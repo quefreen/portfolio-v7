@@ -1,0 +1,73 @@
+/* Pixel-Broke button — flush rectangle at rest; on hover the right
+   edge breaks open into a jagged pixel silhouette, row by row, top to
+   bottom (cascade). Left edge always stays a straight line. Colors
+   are set by the consumer via --pixel-fg / --pixel-bg custom
+   properties (defaults: white fill, near-black text). */
+.button03 {
+  --pixel-bg: #fcfcfc;
+  --pixel-fg: #171717;
+  --pixel-unit: 4px;
+
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.button03_bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.button03_bg-left,
+.button03_bg-right {
+  display: flex;
+  flex-direction: column;
+  width: 10px;
+  flex-shrink: 0;
+}
+
+.button03_bg-pixel {
+  flex: 1 1 0;
+  width: 100%;
+  background: var(--pixel-bg);
+}
+
+/* Only the right edge breaks open, and only on hover — flush
+   (translateX(0)) at rest. Each row's transition-delay (--delay, set
+   inline per pixel) staggers by 18ms so the break cascades top to
+   bottom instead of firing all at once. */
+.button03_bg-right .button03_bg-pixel {
+  transform: translateX(0);
+  transition: transform 0.22s ease-out;
+  transition-delay: var(--delay, 0s);
+}
+
+.button03:hover .button03_bg-right .button03_bg-pixel {
+  transform: translateX(calc(var(--index) * var(--pixel-unit) * -1));
+}
+
+.button03_bg-mid {
+  flex: 1 1 auto;
+  background: var(--pixel-bg);
+}
+
+.button03_inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 48px;
+}
+
+.button03_text {
+  color: var(--pixel-fg);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}

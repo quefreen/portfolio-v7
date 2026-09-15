@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Fixed palette — body is always this background; near-black is always this foreground */
+  --background: #fafaf8;
+  --foreground: rgb(23, 23, 23);
+  --muted: #6f6f6f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-ring: var(--foreground);
+  --font-sans: var(--font-aspekta);
+
+  /*
+   * Signature hover easing — ported from the Stack motion reference
+   * (stack-export/easing.ts, the "Smooth" preset: cubic-bezier(.76,0,.24,1)).
+   * A strong accelerate-then-decelerate S-curve, not a flat ease — use it
+   * (Tailwind's `ease-signature` utility) instead of the browser default
+   * on any hover/interactive transition that wants a richer, more physical
+   * feel. Multi-part hovers (bg + text + icon) should also stagger their
+   * transition-delay a beat apart rather than moving as one flat block —
+   * see copy-email-button.tsx / selected-work-card.tsx for the pattern.
+   */
+  --ease-signature: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /*
+   * Type scale — Aspekta (variable, 100–900), -2% letter-spacing across
+   * the board. Weight is a deliberate 4-step ramp, not size alone. 470 is
+   * a hard ceiling — anything heavier read too strong for this cut at
+   * display sizes:
+   *   470 (semibold)  — display/h1/h2/cap: structural headings + small caps,
+   *                       the loudest tier this scale ever reaches
+   *   430 (medium)     — lead/h3: big intro copy and sub-headlines that sit
+   *                       next to a heading without competing with it
+   *   400 (regular)    — p: running body copy
+   *   370 (marker)     — the lowercase section-marker role; lighter than
+   *                       regular on purpose, so it reads as a quiet label,
+   *                       not a heading, at heading-adjacent size
+   */
+  --text-display: 3.5rem; /* 56px */
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 470;
+
+  --text-h1: 3rem; /* 48px */
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 470;
+
+  --text-h2: 2.25rem; /* 36px */
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 470;
+
+  --text-h3: 1.75rem; /* 28px */
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 430;
+
+  --text-p: 1.25rem; /* 20px */
+  --text-p--line-height: 1.5;
+  --text-p--letter-spacing: -0.02em;
+  --text-p--font-weight: 400;
+
+  --text-lead: 2.5rem; /* 40px */
+  --text-lead--line-height: 1.2;
+  --text-lead--letter-spacing: -0.02em;
+  --text-lead--font-weight: 430;
+
+  --text-cap: 1rem; /* 16px */
+  --text-cap--line-height: 1.4;
+  --text-cap--letter-spacing: -0.02em;
+  --text-cap--font-weight: 570;
+
+  /* Lowercase section marker ("selected work", "built and shipped") —
+     same size as h3 but its own hand-tuned weight, so the three call
+     sites that used it no longer hardcode `style={{ fontWeight: 370 }}` */
+  --text-marker: 1.75rem; /* 28px */
+  --text-marker--line-height: 1.3;
+  --text-marker--letter-spacing: -0.02em;
+  --text-marker--font-weight: 370;
+
+  /* 12-col grid — 1344px container, 24px gutter */
+  --container-desktop: 84rem; /* 1344px */
+  --spacing-gutter: 1.5rem; /* 24px */
+
+  /*
+   * Spacing scale — for gaps between objects (stacks, padding, margins
+   * inside compositions). Base 12px, doubling each step. Every value is
+   * a multiple of 4px, per project rule: all margins/paddings must use
+   * this scale (or another multiple of 4) — never an arbitrary value.
+   * Generates p-sp-1..5, m-sp-1..5, gap-sp-1..5, space-y-sp-1..5, etc.
+   */
+  --spacing-sp-1: 0.75rem; /* 12px */
+  --spacing-sp-2: 1.5rem; /* 24px */
+  --spacing-sp-3: 3rem; /* 48px */
+  --spacing-sp-4: 6rem; /* 96px */
+  --spacing-sp-5: 12rem; /* 192px */
+
+  /* shadcn accordion (radix) open/close animation */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  /* Small horizontal nudge — draws the eye to a leading arrow icon. */
+  --animate-nudge-x: nudge-x 1.2s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height, auto);
   }
 }
 
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height, auto);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* No widows: never leave a single word alone on a paragraph's last line. */
+p {
+  text-wrap: pretty;
 }

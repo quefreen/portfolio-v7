@@ -1,0 +1,81 @@
+/* Pure-CSS 3D book hover. Dimensions come in as --book-w/--book-h/--book-depth
+   custom properties from the consumer, so every instance can have its own
+   width/height/depth without a separate class per book. No drop shadow —
+   removed per project direction, this is the bare geometry to tune from. */
+
+.book-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1300px;
+}
+
+.book {
+  width: var(--book-w, 225px);
+  height: var(--book-h, 350px);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.5s ease;
+}
+
+.book-container:hover .book,
+.book-container:focus-visible .book {
+  transform: rotateY(-24deg);
+}
+
+/* Front cover */
+.book-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--book-w, 225px);
+  height: var(--book-h, 350px);
+  background-color: var(--book-color, #01060f);
+  transform: translateZ(calc(var(--book-depth, 100px) / 2));
+  overflow: hidden;
+}
+
+/* Cover art overshoots its box by 2px on every side and gets clipped by
+   .book-cover's overflow:hidden — source scans often have their own thin
+   white margin baked in, close enough to the box's own ratio that
+   object-cover alone won't crop it away. */
+.book-cover-img {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  object-fit: cover;
+}
+
+/* Pages/spine — the right-hand edge, rotated to face sideways */
+.book::before {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 3px;
+  width: calc(var(--book-depth, 100px) - 2px);
+  height: calc(var(--book-h, 350px) - 6px);
+  transform: translateX(
+      calc(var(--book-w, 225px) - (var(--book-depth, 100px) / 2) - 3px)
+    )
+    rotateY(90deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0px,
+    #f9f9f9 2px,
+    #fff 4px
+  );
+}
+
+/* Back cover — tinted to match each book's own real cover color. */
+.book::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: var(--book-w, 225px);
+  height: var(--book-h, 350px);
+  background-color: var(--book-color, #01060f);
+  transform: translateZ(calc(var(--book-depth, 100px) / -2));
+}

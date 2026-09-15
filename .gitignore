@@ -39,3 +39,34 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tooling / scratch — not part of the deployed site
+/.agents/
+/stack-export/
+/skills-lock.json
+/_placeholder/
+/shaders/
+/features-pill-tab-expand-preview.html
+/public/.next/
+
+# unreferenced public assets (confirmed via grep against src/ before excluding —
+# see git history/commit message if this list needs revisiting)
+/public/ai-work/
+/public/textures/
+/public/experiments/
+/public/base.svg
+/public/before_msd.jpg
+/public/bg_msd.svg
+/public/cormedix-hero.jpg
+/public/experiments2.jpg
+/public/gilead-1.png
+/public/gilead-2.png
+/public/gilead-3.png
+/public/gileadthumb.jpg
+/public/lb.svg
+/public/lt.svg
+/public/msd_thumb.png
+/public/rb.svg
+/public/rt.svg
+/public/tuglogo.svg
+/public/video_home.mp4
