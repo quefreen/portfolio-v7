@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LayoutGrid, X } from "lucide-react";
 import { Container, Grid } from "./grid";
 
 export function GridOverlay() {
@@ -11,9 +12,10 @@ export function GridOverlay() {
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="fixed bottom-4 right-4 z-50 rounded-full bg-foreground px-4 py-2 text-p text-background"
+        aria-label={visible ? "Hide grid overlay" : "Show grid overlay"}
+        className="fixed bottom-4 right-4 z-50 flex size-10 mix-blend-difference items-center justify-center text-white"
       >
-        grid
+        {visible ? <X size={22} /> : <LayoutGrid size={22} />}
       </button>
 
       {visible && (
@@ -23,7 +25,7 @@ export function GridOverlay() {
               {Array.from({ length: 12 }, (_, i) => (
                 <div
                   key={i}
-                  className="col-span-1 h-full bg-red-400/15 max-md:[&:nth-child(n+5)]:hidden md:max-lg:[&:nth-child(n+9)]:hidden"
+                  className="col-span-1 h-full border-x border-sky-300/10 bg-sky-300/15 max-md:[&:nth-child(n+5)]:hidden md:max-lg:[&:nth-child(n+9)]:hidden"
                 />
               ))}
             </Grid>
