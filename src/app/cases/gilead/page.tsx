@@ -1,58 +1,143 @@
 "use client";
 
 import * as React from "react";
-import { Activity, Compass, Target } from "lucide-react";
-import { Nav } from "@/components/nav";
+import { Compass, Target } from "lucide-react";
 import { CaseTitle } from "@/components/case-title";
-import { CaseImage } from "@/components/case-image";
 import { CaseMeta, type MetaStat } from "@/components/case-meta";
 import { CaseBody } from "@/components/case-body";
+import { CaseInfographic, type InfographicItem, type SolutionItem } from "@/components/case-infographic";
+import { Container, Grid } from "@/components/grid";
+import { CornerMasks } from "@/components/ui/corner-masks";
+import { CaseSlider } from "@/components/case-slider";
 import { CaseWhiteBand } from "@/components/case-white-band";
-import { CaseProblem, type ProblemRow } from "@/components/case-problem";
-import { CaseGoal } from "@/components/case-goal";
-import { CaseMethod, type MethodBlock } from "@/components/case-method";
 import { CaseChallengeBasic } from "@/components/case-challenge-basic";
+import { CaseWhatIDid, type WhatIDidItem } from "@/components/case-what-i-did";
 import { CaseOutcome, type OutcomeStat } from "@/components/case-outcome";
 import { CaseLearnings, type Learning } from "@/components/case-learnings";
 import { Footer } from "@/components/footer";
 
-const metaStats: MetaStat[] = [
-  { label: "Role", value: "Product Designer" },
-  { label: "Client", value: "Gilead" },
-  { label: "Timeline", value: "2 months" },
-];
-
-const problemRows: ProblemRow[] = [
+const solutions: SolutionItem[] = [
   {
-    label: "Discovery",
-    headline: "Open interviews with six doctors and a specialist surfaced these core problems.",
-    cards: ["Stigma froze people\nbefore a test", "No flow existed\nfor a second user"],
-  },
-  {
-    label: "Business needs",
-    headline: "The Gilead-SUS agreement and Brazil's 2030 eradication goal set these priorities.",
-    cards: ["More testing,\nmore people treated", "Uneven access\nacross regions"],
-  },
-];
-
-const strategyPoints: [string, string] = [
-  "Design for the emotional\nstate, not the stage",
-  "Ship measurable from\nday one, no baseline",
-];
-
-const methodBlocks: MethodBlock[] = [
-  {
-    title: "Ran discovery before assuming who the user was.",
-    paragraphs: [
-      "I came in designing for the patient. Open interviews with six public health doctors and the specialist who signs Gilead's clinical content surfaced a second critical user: the supporter, standing beside the patient through the process. That user had never had a flow built for them.",
-      "The interviews also confirmed the real barrier wasn't information, it was fear. Hepatitis C carried a long history of shame, and the weight of the subject froze people before a test ever entered the conversation.",
+    title: "Liver check-up",
+    goals: [1],
+    sources: [
+      {
+        quote:
+          "People get a heart check-up, a gynecology check-up... nobody ever thinks about the liver. And it's such a cheap test.",
+        tags: ["interview"],
+      },
     ],
   },
   {
-    title: "Built five entry points, not one funnel.",
+    title: "Interactive map",
+    goals: [1],
+    sources: [
+      {
+        quote: "This came down from the stakeholder — the feature was already on their radar from the very start.",
+        tags: ["stakeholder"],
+      },
+    ],
+  },
+  {
+    title: "At-risk group quiz",
+    goals: [2],
+    sources: [
+      { quote: "How might we emotionally prepare the user or patient?", tags: ["research", "motivation"] },
+      { quote: "How might we approach the topic gently?", tags: ["interview", "motivation"] },
+      { quote: "How might we talk about symptoms without causing panic?", tags: ["motivation", "interview"] },
+      {
+        quote: "How might we get people in at-risk groups to ask their doctors questions?",
+        tags: ["motivation", "interview"],
+      },
+    ],
+  },
+  {
+    title: "FAQ with help from doctors",
+    goals: [2, 3],
+    sources: [
+      { quote: "How might we take part in the doctor-patient conversation?", tags: ["interview", "motivation"] },
+      { quote: "How might we become a go-to source on this topic?", tags: ["interview", "motivation"] },
+      { quote: "How might we reach the at-risk group more effectively?", tags: ["interview", "motivation"] },
+      {
+        quote: "I recommend patients get informed through reliable, verified sources.",
+        tags: ["interview", "motivation"],
+      },
+    ],
+  },
+  {
+    title: "Myths and facts about Hepatitis C",
+    goals: [2, 3],
+    sources: [
+      {
+        quote: "How might we make people see this diagnosis as quick, convenient, and low-impact on their daily life?",
+        tags: ["interview", "motivation"],
+      },
+      {
+        quote: "How might we help doctors and patients talk about symptoms and treatment without causing panic?",
+        tags: ["interview", "motivation"],
+      },
+      {
+        quote: "How might we ease fear and show empathy for the patient and their family, before and after a diagnosis?",
+        tags: ["interview", "motivation"],
+      },
+      {
+        quote: "How might we prevent isolation by clarifying what a positive result actually means?",
+        tags: ["interview", "motivation"],
+      },
+    ],
+  },
+];
+
+const infographicItems: InfographicItem[] = [
+  { label: "Challenge", value: "Eradicate Hepatitis C in Brazil by 2030", span: 12 },
+  {
+    label: "Business goals",
+    span: 12,
+    values: [
+      "Help users find tests, doctors, and treatment.",
+      "Reassure patients with a suspected or confirmed diagnosis.",
+      "Clarify the main questions that might keep patients from continuing treatment.",
+    ],
+  },
+  { label: "Solutions", span: 12, solutions },
+];
+
+const metaStats: MetaStat[] = [
+  { label: "Role", value: "Product Designer" },
+  { label: "Client", value: "Gilead" },
+  { label: "Method", value: "Double Diamond" },
+  { label: "Base", value: "143 stickies, Mural board" },
+];
+
+const whatIDidItems: WhatIDidItem[] = [
+  {
+    title: "Mapped the journey through the people who see it firsthand.",
     paragraphs: [
-      "I turned the research into five entry points organized by the emotional state a person arrives in, not by disease stage or channel. Every solution tied back to one of three business goals, and content rules flexed by region and diagnosis stage so the same architecture could hold very different readers.",
-      "The system was built modular and reusable, clear enough for the regulated scientific content team to author copy on top of it without me in the room.",
+      "I ran discovery through desk research, benchmarking, a survey, and interviews with health professionals across the public system, structuring each conversation to build trust before asking about something private. It landed on a board of 143 stickies.",
+    ],
+  },
+  {
+    title: "Organized users by emotional state, not demographics.",
+    paragraphs: [
+      "Five archetypes carried the journey: the Avoidant person before testing, the Anxious one waiting on results, the Shocked one facing a positive diagnosis, the Uncertain one mid-treatment, and the Caregiver supporting someone through it. Each one had its own blocker, its own need, and its own signal that something had shifted.",
+    ],
+  },
+  {
+    title: "Traced every idea back to where it came from.",
+    paragraphs: [
+      "The affinity map grouped the research into nine territories. Each one turned into \"how might we\" questions, and the highest-voted questions became five concrete solutions, with a visible line back to a real research theme.",
+    ],
+  },
+  {
+    title: "Grouped the ideas under three business goals.",
+    paragraphs: [
+      "A liver check-up campaign, an interactive map, an at-risk group quiz, a doctor-backed FAQ, and a myths-and-facts piece — five solutions, each mapped to one of three business goals: helping people find tests and treatment, reassuring them through a suspected or confirmed diagnosis, and clearing the questions that keep patients from continuing.",
+    ],
+  },
+  {
+    title: "Built the Day-1 measurement before asking anyone to build the product.",
+    paragraphs: [
+      "A real outcome takes months to show up, so I defined a behavioral signal, a capture method, and an emotional proxy for every idea, tied to one North Star (how many at-risk people actually get tested) and guardrails against panic or backlash in sensitive content.",
     ],
   },
 ];
@@ -60,41 +145,31 @@ const methodBlocks: MethodBlock[] = [
 const outcomeStats: OutcomeStat[] = [
   {
     Icon: Compass,
-    headline: "5 entry points",
-    body: "shipped, organized by the emotional state a person arrives in.",
+    headline: "9 territories, 5 solutions",
+    body: "no idea came from a hunch. Each one traces back to something a real person said.",
   },
   {
     Icon: Target,
     headline: "3 business goals",
-    body: "every solution on the platform was mapped to.",
-  },
-  {
-    Icon: Activity,
-    headline: "Instrumented",
-    body: "event taxonomy and funnels per emotional entry, ready to read which state converts from day one.",
+    body: "each solution answers a real need, whether that's finding care, feeling reassured, or getting unstuck.",
   },
 ];
 
 const learnings: Learning[] = [
   {
     id: "1",
-    title: "Don't assume who the user is before you interview",
-    body: "I came in designing for the patient. Talking to the doctors who sit across from patients every day surfaced the supporter — a second critical user the brief never mentioned. The research changed who I was designing for, not just what I designed.",
+    title: "Content is a product, not decoration.",
+    body: "Every piece exists to move one specific feeling toward one specific action, and every action needed its own measurable signal from day one. That discipline shaped the whole system, not just the launch plan.",
   },
   {
     id: "2",
-    title: "Ship a bet in front of the people who carry it, not just their proxies",
-    body: "Self-segmentation by feeling was validated through six doctors and a specialist, never the patients themselves. That's a strong assumption to ship untested. Expert proxy tells you the bet is plausible, not that it's true for the person freezing in front of the screen.",
-  },
-  {
-    id: "3",
-    title: "Build systems the next team can extend without you",
-    body: "The scientific content team had to author regulated copy on top of my structure after I was gone. Making the architecture modular and reusable wasn't polish, it was the only way the system would survive contact with a team I wouldn't be in the room with.",
+    title: "Read the seam the data already drew.",
+    body: "The affinity map surfaced nine territories on its own. I didn't invent a taxonomy, I followed the one 143 stickies already pointed to, then held every idea accountable to where it came from.",
   },
   {
     id: "4",
-    title: "Stay through instrumentation, not just to the handoff",
-    body: "I designed the measurement, the event taxonomy, the funnels per emotional entry, and handed off before launch. I never read the numbers I built the system to produce. Next time I'd push to stay through instrumentation and close that loop myself.",
+    title: "A North Star only works with a baseline.",
+    body: "Before launch, every Day-1 event needs a baseline recorded first, or \"day one results\" has nothing to compare against. I built that requirement into the measurement plan from the start.",
   },
 ];
 
@@ -104,67 +179,69 @@ export default function GileadCase() {
 
   return (
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
-      <Nav />
       <div className="relative flex w-full flex-col items-center">
         <CaseWhiteBand startRef={imageBoxRef} endRef={bandEndRef} startOffsetRatio={0.5} />
         <CaseTitle>
-          Fear arrives long before the search. I designed the platform for the feeling, not the
-          funnel.
+          Hepatitis C has a cure in Brazil&apos;s public system. The real barrier is emotional, not
+          clinical.
         </CaseTitle>
         <CaseMeta stats={metaStats} />
-        <CaseImage
-          src="/gilead-hero.jpg"
-          alt="The Gilead Hepatitis C platform"
+        <CaseSlider
           boxRef={imageBoxRef}
-          colClassName="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-6 lg:col-start-4"
           spacingClassName="mt-sp-3"
+          images={["/hep01.jpg"]}
+          staticFrame
+          objectPosition="top"
         />
         <CaseBody
-          eyebrow="Designing for the feeling, not the funnel"
-          paragraphs={[
-            "Gilead's deal with Brazil's public health system subsidized Hepatitis C treatment: more people testing within criteria meant more people treated, serving public health and the business at once. The real obstacle wasn't awareness. It was stigma — a disease still read as incurable and shameful, in a country too vast and unevenly served for quality information to reach everyone the same way.",
-            "Open interviews with six public health doctors and a clinical specialist surfaced a second critical user I hadn't been asked to design for. I built five entry points organized by the emotional state a person arrives in, each tied to one of three business goals, and shipped it instrumented to read from day one which state converts.",
+          eyebrow="Saving your time"
+          layout="split"
+          columns={[
+            [
+              "Gilead treats Hepatitis C in Brazil, where the public health system already covers the rapid test and the antiviral treatment for free. The problem isn't the medicine: most people in the at-risk group don't know they're at risk, and the ones who do freeze in front of a test out of fear, stigma, or bad information.",
+              "Instead of segmenting by demographics, I organized the research and the product around the emotional state a person is in at each stage, five states running from denial before testing to the anxiety of a caregiver who doesn't know how to help.",
+              "I traced every idea back to its research origin and grouped five resulting solutions under three business goals: finding tests and treatment, reassurance through diagnosis, and clearing the questions that stall treatment. Each one came with a Day-1 behavioral signal, so the team could read what was working before any clinical outcome was even possible to measure.",
+            ],
           ]}
         />
+        <CaseInfographic items={infographicItems} />
+        <Container className="mt-sp-4" fluid>
+          <Grid className="items-start">
+            <div className="relative col-span-4 aspect-[347/240] md:col-span-8 lg:col-span-4">
+              <div className="absolute inset-0 overflow-hidden bg-zinc-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/gil01.jpg" alt="Gilead case screen" className="absolute inset-0 h-full w-full object-cover" />
+                <CornerMasks fill="#fafaf8" />
+              </div>
+            </div>
+            <div className="relative col-span-4 aspect-[347/240] md:col-span-8 lg:col-span-4">
+              <div className="absolute inset-0 overflow-hidden bg-zinc-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/gil02.jpg" alt="Gilead case screen" className="absolute inset-0 h-full w-full object-cover" />
+                <CornerMasks fill="#fafaf8" />
+              </div>
+            </div>
+            <div className="relative col-span-4 aspect-[347/240] md:col-span-8 lg:col-span-4">
+              <div className="absolute inset-0 overflow-hidden bg-zinc-200">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/gil03.jpg" alt="Gilead case screen" className="absolute inset-0 h-full w-full object-cover" />
+                <CornerMasks fill="#fafaf8" />
+              </div>
+            </div>
+          </Grid>
+        </Container>
         <div ref={bandEndRef} className="h-sp-5 w-full" />
       </div>
-      <CaseProblem rows={problemRows} />
-      <CaseGoal
-        eyebrow="Strategy"
-        headline="Two things, agreed before anything was designed."
-        points={strategyPoints}
-      />
-      <CaseMethod blocks={methodBlocks} />
       <CaseChallengeBasic
-        headline="Validating a bet on feeling, without the people who'd feel it."
-        intro="I worked as the product designer inside a specialized healthcare agency, not in-house at Gilead — no direct contact with patients, no access to the client's business data, no way to request usage numbers after launch. The core bet had to be validated at arm's length."
-        cards={[
-          {
-            title: "The bet",
-            content: [
-              "Self-segmentation by emotional state, not diagnosis",
-              "Five entry points, each tied to a business goal",
-              "Content rules that flex by region and stage",
-            ],
-          },
-          {
-            title: "The constraint",
-            content:
-              "No direct line to patients meant the architecture was validated through expert proxy: six public health doctors and a clinical specialist, never the patients who'd actually arrive afraid.",
-          },
+        headline="The barrier wasn't the disease. It was fear."
+        intro={[
+          "Hepatitis C is curable, and the test and treatment are free through the public system. But the disease is silent, and the obstacle sits where the clinic can't reach it: people who don't know they're at risk, and people who do but freeze anyway, out of fear, stigma, or bad information.",
+          "One line from an interview stuck with me: everyone thinks to check their heart or their eyes, but nobody thinks to check their liver, even though that test is cheap and can save lives. Making that check-up feel as ordinary as any other became the real design problem.",
         ]}
       />
       <CaseOutcome stats={outcomeStats} />
-      <CaseLearnings
-        learnings={learnings}
-        intro="Elegant solutions, hard boxes. Four things this project taught me about designing something elegant inside constraints you can't remove."
-      />
-      <CaseBody
-        eyebrow="In retrospect"
-        paragraphs={[
-          "Nothing here proves the bet was right — no baseline to inherit, no patient contact, no numbers read after handoff. What shipped was honest about that: a structure instrumented to be proven right or wrong, in the open, by the people who'd actually feel the fear it was built around.",
-        ]}
-      />
+      <CaseWhatIDid items={whatIDidItems} />
+      <CaseLearnings learnings={learnings} intro="" fullWidth showFirstArrow={false} firstTitleAccent columns={3} />
       <div className="h-sp-5 w-full" />
       <Footer />
     </div>

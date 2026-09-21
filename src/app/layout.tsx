@@ -3,8 +3,9 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { GridOverlay } from "@/components/grid-overlay";
-import { CursorTrail } from "@/components/ui/cursor-trail";
 import { AnimatedFavicon } from "@/components/ui/animated-favicon";
+import { ScrollToTop } from "@/components/scroll-to-top";
+import { Nav } from "@/components/nav";
 
 const aspekta = localFont({
   src: "../fonts/AspektaVF.woff2",
@@ -27,13 +28,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${aspekta.variable} antialiased`}>
-      <body>
+      <body className="flex h-screen flex-col">
         <Script id="force-scroll-top" strategy="beforeInteractive">
           {`try{if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);}catch(e){}`}
         </Script>
-        {children}
+        {/* Shared across every route (unlike the old per-page <Nav/>) — each
+            page used to mount its own Nav, so every client-side navigation
+            unmounted and remounted it: a visible flash/reorder as GooeyNav's
+            active-pill state and MaltaTime's client-only clock reset and
+            replayed from scratch, worst on /lab since it's the slowest page
+            to paint. One Nav instance here just re-renders in place instead. */}
+        <Nav />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <ScrollToTop />
         <GridOverlay />
-        <CursorTrail />
         <AnimatedFavicon />
       </body>
     </html>

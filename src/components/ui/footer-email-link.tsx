@@ -46,7 +46,7 @@ export function FooterEmailLink({
       className={cn("relative inline-grid text-left", className)}
     >
       {/* Reserves the width of the wider word so the row doesn't reflow mid-swap. */}
-      <span className="invisible col-start-1 row-start-1">Copied</span>
+      <span className="invisible col-start-1 row-start-1">copied</span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={copied ? "copied" : "email"}
@@ -56,7 +56,7 @@ export function FooterEmailLink({
           transition={{ type: "spring", stiffness: 520, damping: 26 }}
           className="col-start-1 row-start-1"
         >
-          {copied ? "Copied" : "email"}
+          {copied ? "copied" : "email"}
         </motion.span>
       </AnimatePresence>
     </motion.button>

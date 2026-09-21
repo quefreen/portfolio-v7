@@ -17,6 +17,10 @@ export function CaseSlider({
   dark = false,
   /** Renders only the first frame — no cross-fade, no StepPlayer, no interaction. */
   staticFrame = false,
+  /** Full container width, height set by the image's own aspect ratio instead of the fixed 347/240 crop. */
+  naturalAspect = false,
+  /** object-position for the cropped (non-naturalAspect) frame — "center" by default. */
+  objectPosition = "center",
 }: {
   images?: string[];
   altPrefix?: string;
@@ -26,6 +30,8 @@ export function CaseSlider({
   boxRef?: React.RefObject<HTMLDivElement | null>;
   dark?: boolean;
   staticFrame?: boolean;
+  naturalAspect?: boolean;
+  objectPosition?: string;
 }) {
   const [index, setIndex] = React.useState(0);
 
@@ -34,15 +40,16 @@ export function CaseSlider({
       <Grid className="items-start">
         <div
           ref={boxRef}
-          className={`relative aspect-[347/240] shadow-[0_2px_6px_rgba(23,23,23,0.018),0_20px_48px_-8px_rgba(23,23,23,0.03),0_56px_96px_-16px_rgba(23,23,23,0.024)] ${colClassName}`}
+          className={`relative ${naturalAspect ? "" : "aspect-[347/240]"} ${colClassName}`}
         >
-          <div className="absolute inset-0 overflow-hidden bg-zinc-200">
+          <div className={naturalAspect ? "relative w-full overflow-hidden bg-zinc-200" : "absolute inset-0 overflow-hidden bg-zinc-200"}>
             {staticFrame ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={images[0]}
                 alt={`${altPrefix} 1`}
-                className="absolute inset-0 h-full w-full object-cover"
+                className={naturalAspect ? "block h-auto w-full" : "absolute inset-0 h-full w-full object-cover"}
+                style={naturalAspect ? undefined : { objectPosition }}
               />
             ) : (
               images.map((src, i) => (

@@ -16,7 +16,6 @@ import {
   Wand2,
   type LucideIcon,
 } from "lucide-react";
-import { Nav } from "@/components/nav";
 import "./shaders.css";
 
 import {
@@ -258,9 +257,12 @@ function ShadersPageInner() {
   const currentRenderStyle =
     RENDER_STYLES.find((o) => Number(o.value) === params.type) ?? RENDER_STYLES[0];
 
+  // h-full, not h-screen — this now sits inside the shared layout's flex-1
+  // area below the persistent Nav, which already accounts for Nav's own
+  // height; h-screen here would add a second Nav-height's worth of extra
+  // space and force a scrollbar.
   return (
-    <div className="flex h-screen flex-col overflow-hidden">
-      <Nav />
+    <div className="flex h-full flex-col overflow-hidden">
       <div
         className={`shaders-app ${geist.variable} ${geistMono.variable}`}
         data-theme="light"

@@ -69,16 +69,23 @@ const CARDS: CardLayout[] = [
   // Square, for the shaders.mp4 tile — +25% (was 828x828), y pulled up so
   // it still reads as sitting above the horizontal card (CARDS[1]) below
   // it rather than deep-overlapping into it now that it's bigger.
-  { x: 0, y: 64, rot: -4, w: 1036, h: 1036, depth: 0.3 },
+  // x pulled in from 0 — at rot:-4 a 1036px square's rotated bounding box
+  // overhangs its own left edge by ~35px more on top of that, so x:0 was
+  // bleeding well past the stage's left edge, not just touching it.
+  { x: 140, y: 100, rot: -4, w: 1036, h: 1036, depth: 0.3 },
   // y +50% (was y:600) for a lower focal point; w:h matches
   // experiments2-crop.jpg's real content ratio (3200x1336, 2.3952:1) so
   // object-cover fills the box exactly — no crop, no letterboxed white.
   { x: 546, y: 900, rot: 3, w: 2456, h: 1024, depth: 0.5 },
   // Top-aligned; height +25% (was 684). Image inside also has its own
   // +10% zoom (style={{transform:"scale(1.1)"}} below) — unrelated, box
-  // size and image zoom are independent knobs.
-  { x: 1144, y: 0, rot: -3, w: 936, h: 856, depth: 0.4 },
-  { x: 2340, y: 120, rot: -2, w: 900, h: 1044, depth: 0.35 },
+  // size and image zoom are independent knobs. y pulled down from 0 (which
+  // touched the stage's top edge), then raised again — but not all the way
+  // back to 0, so it keeps a small margin instead of bleeding past the edge.
+  { x: 1144, y: 50, rot: -3, w: 936, h: 856, depth: 0.4 },
+  // x pulled in — at w:900 the old x:2340 left only 60px of the 3300-wide
+  // stage as right margin (2% of the stage width).
+  { x: 2200, y: 120, rot: -2, w: 900, h: 1044, depth: 0.35 },
 ];
 
 function LoopVideo({ src, speed }: { src: string; speed: number }) {

@@ -12,7 +12,7 @@ export function CaseTitle({
     <Container className="mt-sp-3">
       <Grid>
         <h1
-          className={`col-span-4 text-h1 md:col-span-8 lg:col-span-11 lg:col-start-1 ${
+          className={`col-span-4 text-h1 md:col-span-8 lg:col-span-8 lg:col-start-1 ${
             dark ? "text-background" : "text-foreground"
           }`}
         >

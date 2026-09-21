@@ -33,42 +33,47 @@ export function CaseBody({
 }) {
   const isSplit = layout === "split";
   const textClassName = `w-full text-p ${dark ? "text-background" : "text-foreground"}`;
+  const captionClassName = `w-full text-cap uppercase ${dark ? "text-background" : "text-foreground"}`;
 
   return (
     <Container className="mt-sp-5">
       <Grid>
-        <div className="relative col-span-4 flex flex-col items-start gap-sp-2 md:col-span-8 lg:col-span-10 lg:col-start-2">
-          <p className={`w-full text-cap uppercase ${dark ? "text-background" : "text-foreground"}`}>
-            {eyebrow}
-          </p>
-          {isSplit && columns ? (
-            <div className="grid w-full grid-cols-1 items-start gap-sp-3 md:grid-cols-2">
-              {columns.map((column, i) => (
-                <div key={i} className="flex flex-col gap-sp-2">
-                  {column.map((paragraph, j) => (
-                    <p key={j} className={textClassName}>
-                      {renderRich(paragraph)}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div
-              className={
-                isSplit
-                  ? "grid w-full grid-cols-1 items-start gap-sp-3 md:grid-cols-2"
-                  : "flex w-full flex-col items-start gap-sp-3"
-              }
-            >
+        {isSplit && columns ? (
+          // Case text pattern — one row: caption + each paragraph column,
+          // all span 4 (fills all 12), side by side, not stacked. `relative` on
+          // each item is required, not decorative — CaseWhiteBand is
+          // position:absolute, and per CSS paint order positioned elements
+          // always paint above static siblings regardless of DOM order, so
+          // a static item here would render invisibly underneath the band.
+          <>
+            <p className={`relative col-span-4 md:col-span-2 lg:col-span-4 ${captionClassName}`}>{eyebrow}</p>
+            {columns.map((column, i) => (
+              <div
+                key={i}
+                className={`relative col-span-4 flex flex-col gap-sp-2 md:col-span-3 ${
+                  columns.length === 1 ? "lg:col-span-8" : "lg:col-span-4"
+                }`}
+              >
+                {column.map((paragraph, j) => (
+                  <p key={j} className={textClassName}>
+                    {renderRich(paragraph)}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </>
+        ) : (
+          <div className="relative col-span-4 flex flex-col items-start gap-sp-2 md:col-span-8 lg:col-span-10 lg:col-start-2">
+            <p className={captionClassName}>{eyebrow}</p>
+            <div className="flex w-full flex-col items-start gap-sp-3">
               {(paragraphs ?? []).map((paragraph, i) => (
                 <p key={i} className={textClassName}>
                   {renderRich(paragraph)}
                 </p>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </Grid>
     </Container>
   );

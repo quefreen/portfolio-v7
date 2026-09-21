@@ -62,21 +62,48 @@ export function CaseChallenge() {
     <section className="w-full bg-background">
       <Container className="mt-sp-5">
         <Grid>
-          {/* Heading */}
-          <div className="col-span-4 flex flex-col items-start gap-sp-2 md:col-span-8 lg:col-span-10 lg:col-start-2">
-            <div className="flex flex-col items-start gap-2">
-              <p className="w-full text-cap uppercase text-foreground">The biggest challenge</p>
-              <h2 className="text-h3 text-foreground">
-                {noWidow("One solution couldn't serve everyone.")}
-              </h2>
-            </div>
+          {/* Heading — caption (span 4) + title/paragraph stacked (span 8),
+              one row. `relative` on each item isn't load-bearing here
+              (this section sits outside CaseWhiteBand's wrapper) but kept
+              for consistency with that pattern. */}
+          <p className="relative col-span-4 text-cap uppercase text-foreground">The biggest challenge</p>
+          <div className="relative col-span-4 flex flex-col items-start gap-sp-2 md:col-span-8 lg:col-span-8 lg:col-start-5">
+            <h2 className="text-h3 text-foreground">
+              {noWidow("One solution couldn't serve everyone.")}
+            </h2>
             <p className="text-p text-foreground">
               {noWidow(
                 "Testing before launch revealed it: the same layout that freed one user slowed another to a crawl. Optimizing for the average meant failing at both ends."
               )}
             </p>
+          </div>
+        </Grid>
+      </Container>
 
-            {/*
+      {/* Separate Container/Grid per row (not one shared Grid) — the
+          96px gap between logical row-blocks then comes purely from
+          mt-sp-4, instead of compounding with the Grid's own row-gap
+          (gap-4/gap-gutter) if these stayed items of the same grid. */}
+      <Container className="mt-sp-4">
+        <Grid>
+          {/* Why the split cuts both ways — each card its own column,
+              below the caption/title/content row: card 1 aligned under
+              the middle (title) column, card 2 to its right. */}
+          {tensions.map(({ title, body }, i) => (
+            <div
+              key={title}
+              className={`relative col-span-4 flex flex-col items-start gap-sp-2 ${
+                i === 0 ? "lg:col-start-5" : "lg:col-start-9"
+              }`}
+            >
+              <div className="flex flex-col items-start gap-2">
+                <p className="text-cap text-foreground">{title}</p>
+                <p className="text-p text-foreground">{noWidow(body)}</p>
+              </div>
+            </div>
+          ))}
+
+          {/*
              * Archetypes + the screen they were pulled from — commented
              * out with the archetype list itself (see below): the image
              * placeholder used `lg:aspect-auto lg:self-stretch` to match
@@ -140,33 +167,14 @@ export function CaseChallenge() {
               </div>
             </div>
             */}
-          </div>
+        </Grid>
+      </Container>
 
-          {/*
-           * Two groups, not equally-spaced blocks: the tensions below still
-           * build toward the same point as the heading and prototype above
-           * (kept tight, mt-sp-3 off the prototype). "The critical insight"
-           * is the payoff, a level up from that build-up, so it sits in its
-           * own gap-sp-4 rhythm — half the gap-sp-5 the page uses between
-           * whole sections, since these two groups still share one
-           * container/section here, not a full section break.
-           */}
-          <div className="col-span-4 flex flex-col gap-sp-4 md:col-span-8 lg:col-span-10 lg:col-start-2">
-            {/* Why the split cuts both ways */}
-            <div className="mt-sp-3 grid grid-cols-1 gap-sp-2 sm:grid-cols-2">
-              {tensions.map(({ Icon, title, body }) => (
-                <div key={title} className="flex flex-col items-start gap-sp-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded border border-zinc-300">
-                    <Icon className="h-5 w-5 text-muted" />
-                  </div>
-                  <div className="flex flex-col items-start gap-2">
-                    <p className="text-cap text-foreground">{title}</p>
-                    <p className="text-p text-foreground">{noWidow(body)}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
+      {/* "The critical insight" is the payoff, a level up from the tension
+          cards above, so it sits in its own row here. */}
+      <Container className="mt-sp-4">
+        <Grid>
+          <div className="col-span-4 flex flex-col gap-sp-4 md:col-span-8 lg:col-span-8 lg:col-start-5">
             {/* The trade-off, as a spectrum — the payoff, a level up from the build-up above */}
             <div className="flex flex-col items-start gap-sp-2">
               <h3 className="text-h3 text-foreground">The critical insight</h3>

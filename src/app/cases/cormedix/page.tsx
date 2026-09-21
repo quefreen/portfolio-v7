@@ -2,16 +2,12 @@
 
 import * as React from "react";
 import { Anchor, TrendingDown, TrendingUp } from "lucide-react";
-import { Nav } from "@/components/nav";
 import { Container, Grid } from "@/components/grid";
 import { CaseTitle } from "@/components/case-title";
-import { CaseImage } from "@/components/case-image";
 import { CaseMeta, type MetaStat } from "@/components/case-meta";
 import { CaseBody } from "@/components/case-body";
 import { CaseSlider } from "@/components/case-slider";
 import { CaseWhiteBand } from "@/components/case-white-band";
-import { CaseProblem, type ProblemRow } from "@/components/case-problem";
-import { CaseGoal } from "@/components/case-goal";
 import { CaseMethod, type MethodBlock } from "@/components/case-method";
 import { CaseChallengeBasic } from "@/components/case-challenge-basic";
 import { AuditTabs } from "@/components/case-cormedix-architecture";
@@ -23,24 +19,6 @@ const metaStats: MetaStat[] = [
   { label: "Role", value: "Product Designer" },
   { label: "Client", value: "CorMedix" },
   { label: "Timeline", value: "6 months" },
-];
-
-const problemRows: ProblemRow[] = [
-  {
-    label: "Discovery",
-    headline: "Desk research across 10 listed companies surfaced these core problems.",
-    cards: ["Nav mirrored\ndepartments", "Filings dumped,\nno filter"],
-  },
-  {
-    label: "Business needs",
-    headline: "An FDA filing and strict healthcare compliance set these priorities.",
-    cards: ["Investors buried\nin clicks", "Legal wanted\ndownloads blocked"],
-  },
-];
-
-const strategyPoints: [string, string] = [
-  "Serve investors and journalists\nfrom one structure",
-  "Move Legal and IR with\nprecedent, not opinion",
 ];
 
 const methodBlocks: MethodBlock[] = [
@@ -74,7 +52,7 @@ const outcomeStats: OutcomeStat[] = [
   {
     Icon: Anchor,
     headline: "Still standing",
-    body: "months later the homepage evolved around new campaigns, and the architecture underneath never had to change.",
+    body: "months later, new campaigns shipped and the underlying architecture never had to change.",
   },
 ];
 
@@ -94,11 +72,6 @@ const learnings: Learning[] = [
     title: "Rank scope against the business's stage, not a competitor's checklist",
     body: "Cutting the multimedia layer for events and presentations was right because the value didn't justify the cost yet, not because it was hard to build. Sequencing discovery and execution kept a sustainable pace across six months.",
   },
-  {
-    id: "4",
-    title: "Say a number came from a prototype test",
-    body: "The numbers are strong, and they're prototype test results. Saying that plainly is what makes them credible, and it's the standard I now hold every measured claim to.",
-  },
 ];
 
 export default function CormedixCase() {
@@ -107,32 +80,32 @@ export default function CormedixCase() {
 
   return (
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
-      <Nav />
       <div className="relative flex w-full flex-col items-center">
         <CaseWhiteBand startRef={imageBoxRef} endRef={bandEndRef} startOffsetRatio={0.5} />
         <CaseTitle>
-          Making one map serve two readers who want opposite things. Without breaking compliance,
-          or the team that has to run it.
+          Redesigning information architecture for a highly regulated market. And cutting task time
+          by 63%.
         </CaseTitle>
         <CaseMeta stats={metaStats} />
-        <CaseImage
-          src="/cor_01.png"
-          alt="The redesigned CorMedix investor relations site"
+        <CaseSlider
           boxRef={imageBoxRef}
-          colClassName="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-2"
           spacingClassName="mt-sp-3"
-          objectPosition="top"
-          framePadding="pt-sp-3 px-sp-3"
-          background="bg-white"
-          shadow="shadow-[0_2px_6px_rgba(23,23,23,0.018),0_20px_48px_-8px_rgba(23,23,23,0.03),0_56px_96px_-16px_rgba(23,23,23,0.024)]"
+          images={["/cor01.jpg"]}
+          staticFrame
+          objectPosition="top center"
         />
         <CaseBody
           eyebrow="Saving your time"
-          paragraphs={[
-            "CorMedix's site turned into a liability the moment it mattered most: while the company filed its first product with the FDA. Investors clicked too many times to reach filings. Journalists found evidence and press kits only by way of Google. I replaced a structure organized by department with one organized by what each visitor came to do, grounded in research across 10 listed companies.",
+          layout="split"
+          columns={[
+            [
+              "During CorMedix's first FDA filing, a legacy site structure buried critical data, forcing investors to dig for financials and pushing researchers to external search.",
+              "I replaced a map organized by internal departments with one driven by user tasks, creating direct bridges between the product and its clinical evidence.",
+              "Grounded in market precedent to align risk-averse stakeholders, the new architecture cut task time by 61% in testing and shipped on time.",
+            ],
           ]}
         />
-        <Container className="mt-sp-3">
+        <Container fluid className="mt-sp-3">
           <Grid>
             <div className="relative col-span-4 md:col-span-8 lg:col-span-12">
               <AuditTabs />
@@ -148,27 +121,10 @@ export default function CormedixCase() {
       </div>
       <CaseChallengeBasic
         headline="One map couldn't serve opposite needs."
-        intro="The two main audiences pulled in different directions, and the same architecture had to serve both without compromising either."
-        cards={[
-          {
-            title: "Two readers",
-            content: [
-              "Investors and analysts decide on a position fast, from a financial signal",
-              "Researchers and journalists build to publish and need depth of material",
-            ],
-          },
-          {
-            title: "Bridging without compromise",
-            content:
-              "A fast decision maker punished by depth abandons the task, and a careful validator handed only speed stops trusting the site. Designing one map that respected both was the spine of the project, and the thing I measured at the end.",
-          },
+        intro={[
+          "The hardest part of the brief was that the two main audiences pulled in different directions. Investors and press needed predictability and speed to make fast decisions. On the other hand, doctors and researchers needed depth of evidence to validate the science before acting.",
+          "A fast decision-maker punished by depth abandons the task, and a careful validator handed only speed loses trust. The same architecture had to serve both without compromising either experience.",
         ]}
-      />
-      <CaseProblem rows={problemRows} />
-      <CaseGoal
-        eyebrow="Strategy"
-        headline="Two things, agreed before anything was designed."
-        points={strategyPoints}
       />
       <CaseMethod blocks={methodBlocks} />
 
@@ -191,7 +147,7 @@ export default function CormedixCase() {
             <div className="relative h-[420px] w-full overflow-hidden bg-zinc-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/cormedix-after.jpg"
+                src="/cor01.jpg"
                 alt="The redesigned CorMedix investor relations homepage"
                 className="h-full w-full object-cover object-top"
               />
@@ -200,10 +156,14 @@ export default function CormedixCase() {
         </Grid>
       </Container>
 
-      <CaseOutcome stats={outcomeStats} />
+      <CaseOutcome stats={outcomeStats} hideIcons />
       <CaseLearnings
         learnings={learnings}
-        intro="Elegant solutions, hard boxes. Four things this project taught me about designing something elegant inside constraints you can't remove."
+        intro="Elegant solutions, hard boxes. Three things this project taught me about designing something elegant inside constraints you can't remove."
+        columns={3}
+        fullWidth
+        showFirstArrow={false}
+        firstTitleAccent
       />
       <div className="h-sp-5 w-full" />
       <Footer />

@@ -143,7 +143,12 @@ export function Footer() {
               ))}
             </div>
 
-            <div className="hidden flex-col items-start gap-6 md:flex">
+            {/* No gap-6 here — footerMainLinks' own GooeyNav items sit flush
+                against each other (closed-seam pulls the gap to -1px, since
+                value={-1} means nothing's active), so a gap-6 wrapper made
+                the plain-text "email" row stick out with visibly more space
+                around it than its neighbors have between themselves. */}
+            <div className="hidden flex-col items-start md:flex">
               <GooeyNav
                 items={footerMainLinks}
                 orientation="vertical"
@@ -155,7 +160,12 @@ export function Footer() {
                 itemClassName="pl-0"
                 value={-1}
               />
-              <FooterEmailLink />
+              {/* Matches the GooeyNav siblings' rendered classes above/below
+                  (SIZES.md.label's pr-6 py-3 text-[16px] leading-6 + NavLabel's
+                  font-medium, minus the pl-6 they drop via itemClassName="pl-0")
+                  — without this, the button was noticeably lighter-weight and
+                  shorter (no py-3) than the plain-text links around it. */}
+              <FooterEmailLink className="py-3 pr-6 text-[16px] font-medium leading-6" />
               <GooeyNav
                 items={footerExternalLinks}
                 orientation="vertical"

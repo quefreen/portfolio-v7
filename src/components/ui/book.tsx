@@ -11,7 +11,7 @@ export function Book({
   height,
   depth = 48,
   color = "#01060f",
-  href = "",
+  href,
   imgSrc,
   imgAlt = "",
 }: {
@@ -19,35 +19,38 @@ export function Book({
   height: number;
   depth?: number;
   color?: string;
+  /** No href — decorative only (the footer's shelf): renders a plain div, hover still works (pure CSS). */
   href?: string;
   imgSrc?: string;
   imgAlt?: string;
 }) {
-  return (
-    <a
-      className="book-container"
-      href={href}
-      target="_blank"
-      rel="noreferrer noopener"
-      style={
-        {
-          "--book-w": `${width}px`,
-          "--book-h": `${height}px`,
-          "--book-depth": `${depth}px`,
-          "--book-color": color,
-          width,
-          height,
-        } as React.CSSProperties
-      }
-    >
-      <div className="book">
-        <div className="book-cover">
-          {imgSrc && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={imgSrc} alt={imgAlt} loading="lazy" className="book-cover-img" />
-          )}
-        </div>
+  const style = {
+    "--book-w": `${width}px`,
+    "--book-h": `${height}px`,
+    "--book-depth": `${depth}px`,
+    "--book-color": color,
+    width,
+    height,
+  } as React.CSSProperties;
+
+  const cover = (
+    <div className="book">
+      <div className="book-cover">
+        {imgSrc && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={imgSrc} alt={imgAlt} loading="lazy" className="book-cover-img" />
+        )}
       </div>
+    </div>
+  );
+
+  return href ? (
+    <a className="book-container" href={href} target="_blank" rel="noreferrer noopener" style={style}>
+      {cover}
     </a>
+  ) : (
+    <div className="book-container" style={style}>
+      {cover}
+    </div>
   );
 }

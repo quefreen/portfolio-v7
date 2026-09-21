@@ -22,6 +22,31 @@ const CASES_INDEX = 0;
 const AI_LAB_INDEX = 1;
 const ABOUT_INDEX = 2;
 
+const maltaTimeFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Malta",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+// Live local time in Malta, next to the "in" link — starts null (rendered
+// server-side, no timezone) so hydration matches, then fills in on mount
+// and re-renders once a minute.
+function MaltaTime({ className }: { className?: string }) {
+  const [time, setTime] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const update = () => setTime(`${maltaTimeFormatter.format(new Date())} MLT`);
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  }, []);
+
+  if (!time) return null;
+
+  return <p className={className}>{time}</p>;
+}
+
 const rightLinks = [
   {
     label: "in",
@@ -65,6 +90,11 @@ export function Nav() {
 
   return (
     <header className="w-full">
+      {/* The shared Container itself (non-fluid) already IS the content
+          container's own width (1264px, the span-12 law) with zero side
+          padding baked in — no need to reinvent it with a raw max-w-desktop
+          div (that utility is the old 1344px token, not what Container
+          actually resolves to since the min()-based fix). */}
       <Container className="flex items-center justify-between py-10">
         <Link href="/" className="flex items-center gap-sp-1">
           <p className="text-p font-semibold text-foreground">quef</p>
@@ -93,6 +123,7 @@ export function Nav() {
             value={-1}
             restTextClassName="text-muted hover:text-[#0963BD]"
           />
+          <MaltaTime className="text-cap font-light text-muted" />
         </div>
 
         {/* Mobile/tablet trigger — the inline row above has nowhere to go
@@ -152,15 +183,18 @@ export function Nav() {
                 </Link>
               ))}
               <FooterEmailLink className="text-[32px]" restColor="#fafaf8" hoverColor="#fafaf8" />
-              <a
-                href={rightLinks[0].href}
-                target={rightLinks[0].target}
-                rel={rightLinks[0].rel}
-                className="flex items-center gap-1.5 text-[32px] text-background hover:text-background"
-              >
-                {rightLinks[0].label}
-                <ArrowUpRightIcon size={24} />
-              </a>
+              <div className="flex items-center gap-6">
+                <a
+                  href={rightLinks[0].href}
+                  target={rightLinks[0].target}
+                  rel={rightLinks[0].rel}
+                  className="flex items-center gap-1.5 text-[32px] text-background hover:text-background"
+                >
+                  {rightLinks[0].label}
+                  <ArrowUpRightIcon size={24} />
+                </a>
+                <MaltaTime className="text-[32px] text-background/70" />
+              </div>
             </div>
           </motion.div>
         )}

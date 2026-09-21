@@ -87,16 +87,27 @@ function LazyLoopingVideo({
 
 export function BuiltAndShipped() {
   return (
-    <section className="mt-sp-5 mb-sp-4 w-full">
-      <Container className="flex flex-col gap-sp-2">
+    <section className="mt-sp-5 mb-sp-5 flex w-full flex-col gap-sp-2">
+      {/* Plain (non-fluid) Container — same max-w-desktop cap and gutters
+          as the reference 12-col grid (grid-overlay.tsx), so span-12 text
+          lines up with it exactly, independent of the fluid cards below. */}
+      <Container>
         <Grid>
           <h2 className="col-span-4 text-marker text-foreground md:col-span-8 lg:col-span-12">
             built and shipped
           </h2>
         </Grid>
+      </Container>
 
+      {/* max-w-[1456px]! overrides Container fluid's shared 1440px cap
+          (--container-desktop-media) — scoped to just this cards row, not
+          the shared token, since other `fluid` Containers elsewhere rely
+          on the 1440px value. lg:px-0! zeroes fluid's own lg:px-12 side
+          padding so the cards fill the full 1456px instead of the 1360px
+          left after that 48px-per-side padding. */}
+      <Container fluid className="lg:max-w-[1456px]! lg:px-0!">
         <Grid>
-          {items.map(({ name, src, video, rate, scale, grayscale, overlay, href, label }) => {
+          {items.map(({ src, video, rate, scale, grayscale, overlay, href, label }) => {
             const card = (
               <div className="relative aspect-square w-full overflow-hidden bg-zinc-200">
                 {video ? (
@@ -131,10 +142,7 @@ export function BuiltAndShipped() {
             );
 
             return (
-              <div
-                key={src}
-                className="col-span-4 flex flex-col items-start gap-2 md:col-span-4 lg:col-span-4"
-              >
+              <div key={src} className="col-span-4 md:col-span-4 lg:col-span-4">
                 {href ? (
                   <a href={href} target="_blank" rel="noopener noreferrer" className="w-full">
                     {card}
@@ -142,7 +150,6 @@ export function BuiltAndShipped() {
                 ) : (
                   card
                 )}
-                <p className="text-p text-foreground">{name}</p>
               </div>
             );
           })}

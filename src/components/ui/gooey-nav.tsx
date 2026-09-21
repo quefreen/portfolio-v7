@@ -34,9 +34,14 @@ const NECK_H = 100;
 const FADE_IN = "transition-colors duration-[400ms]";
 const FADE_OUT = "transition-colors duration-0";
 
+// Fixed palette (see globals.css) — this nav never follows the OS theme,
+// so no dark: variant here. One used to exist and made the hover paint
+// near-black (#262626) under prefers-color-scheme: dark, on top of text
+// that was already near-black from --foreground, making the whole pill
+// unreadable for anyone with system dark mode on.
 const DEFAULT_REST_BG = "bg-white";
-const HOVER_BG = "hover:bg-[#F4F4F9] dark:hover:bg-[#262626]";
-const BAR_TEXT = "text-[#F4F4F9] dark:text-[#262626]";
+const HOVER_BG = "hover:bg-[#F4F4F9]";
+const BAR_TEXT = "text-[#F4F4F9]";
 
 const SIZES = {
   xs: {

@@ -196,7 +196,7 @@ export function AiWork() {
           that this div holds no visible content, so the same 192px would
           just be dead black space before the footer. */}
       <div className="w-full bg-foreground pb-0 md:pb-sp-5">
-        <Container>
+        <Container fluid>
           {/* Osmo-style scattered photo pile, cursor-parallax, desktop
               only — 5 of the experiment shots at fixed positions/sizes
               (collage-focus.tsx), each drifting on hover. Constrained to
@@ -218,20 +218,27 @@ export function AiWork() {
               class competes with Grid's base `grid` display class instead
               of cleanly gating it. */}
           <div className="hidden md:block">
-            <Grid className="lg:hidden">
-              {mobileExperiments.map((img) => (
-                <div key={img.src} className="relative col-span-4 md:col-span-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="aspect-square w-full overflow-hidden rounded object-cover"
-                  />
-                  <CornerMasks fill="#171717" />
-                </div>
-              ))}
-            </Grid>
+            {/* Pulled back to the 1264px (non-fluid) content width instead
+                of the outer fluid Container's 1440px — these 4 standalone
+                tiles read as loose/wide against the fluid cap, unlike
+                CollageFocus above, which is a free-form px-positioned
+                stage and isn't affected by this. */}
+            <Container>
+              <Grid className="lg:hidden">
+                {mobileExperiments.map((img) => (
+                  <div key={img.src} className="relative col-span-4 md:col-span-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      loading="lazy"
+                      className="aspect-square w-full overflow-hidden rounded object-cover"
+                    />
+                    <CornerMasks fill="#171717" />
+                  </div>
+                ))}
+              </Grid>
+            </Container>
           </div>
         </Container>
       </div>

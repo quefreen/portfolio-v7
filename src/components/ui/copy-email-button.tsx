@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { cn } from "@/lib/utils";
 import { CornerMasks } from "./corner-masks";
 
 const EMAIL = "quefreen.almeida@gmail.com";
@@ -31,25 +32,25 @@ export function CopyEmailButton() {
     <motion.button
       type="button"
       onClick={handleClick}
-      // The press itself stays springy (a physical squish); the color/bg
-      // settle below uses the signature curve instead, and staggers —
-      // background leads, text color follows a beat later — instead of
-      // both properties arriving in lockstep.
+      // The press itself stays springy (a physical squish) — background/text
+      // color used to be driven by Framer's animate/whileHover instead of
+      // plain classes, but that inline-style color animation silently never
+      // applied here (button rendered with no `style` attribute at all,
+      // falling back to the default inherited near-black text on a
+      // transparent bg — an invisible pill with unreadable text, unlike
+      // every other nav item, which gets its bg-white from a static
+      // Tailwind class, not JS). Plain classes + transition-colors below
+      // are what GooeyNav's own pills rely on, and don't have that failure
+      // mode.
       whileTap={{ scale: 0.94, transition: { type: "spring", stiffness: 500, damping: 18 } }}
-      whileHover={copied ? undefined : { backgroundColor: "#F4F4F9", color: "#171717" }}
-      animate={{
-        backgroundColor: copied ? "#171717" : "#ffffff",
-        color: copied ? "#ffffff" : "#6f6f6f",
-      }}
-      transition={{
-        backgroundColor: { duration: 0.4, ease: [0.76, 0, 0.24, 1] },
-        color: { duration: 0.4, ease: [0.76, 0, 0.24, 1], delay: 0.06 },
-      }}
       // font-medium — matches GooeyNav's NavLabel (gooey-nav.tsx), which
       // applies it to every other item in this row (cases/AI Lab/about/in).
       // This button doesn't go through NavLabel (it stands apart from the
       // gooey-nav machinery on purpose), so it needs it stated explicitly.
-      className="relative flex items-center gap-2 overflow-hidden px-6 py-3 text-[16px] font-medium leading-6"
+      className={cn(
+        "relative flex items-center gap-2 overflow-hidden px-6 py-3 text-[16px] font-medium leading-6 transition-colors duration-[400ms]",
+        copied ? "bg-[#171717] text-white" : "bg-white text-muted hover:bg-[#F4F4F9] hover:text-foreground",
+      )}
     >
       <span className="relative inline-grid">
         {/* Reserves the width of the wider word so the pill doesn't resize mid-swap. */}

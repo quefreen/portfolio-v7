@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/nav";
 import { CaseBody } from "@/components/case-body";
 import { AboutHero } from "@/components/about-hero";
 import { AboutExperience } from "@/components/about-experience";
@@ -21,7 +20,6 @@ const bioParagraphs = [
 export default function AboutPage() {
   return (
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
-      <Nav />
       <AboutHero />
       <CaseBody eyebrow="Bio" paragraphs={bioParagraphs} />
       <AboutExperience />
