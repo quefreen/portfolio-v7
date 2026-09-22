@@ -331,7 +331,7 @@ export function CaseInfographic({ items }: { items: InfographicItem[] }) {
               <div className="flex flex-col gap-sp-2">
                 <p className="text-cap uppercase text-muted">{challenge.label}</p>
                 <NodeCard bottomHandleRef={(el) => (challengeHandleRef.current = el)}>
-                  <p className="text-h3 text-foreground">{challenge.value}</p>
+                  <p className="whitespace-pre-line text-p text-foreground">{challenge.value}</p>
                 </NodeCard>
               </div>
             )}

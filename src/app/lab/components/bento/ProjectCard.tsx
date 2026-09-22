@@ -2,7 +2,6 @@
 
 import { memo, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Clock, MessageSquare, Users } from "lucide-react";
-import { CornerMasks } from "@/components/ui/corner-masks";
 import { AvatarGroup, AvatarGroupTooltip } from "@/components/animate-ui/components/animate/avatar-group";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -108,8 +107,6 @@ function ProjectCardImpl({ paramsRef }: { paramsRef: React.RefObject<EngineParam
           </button>
         </div>
       </div>
-
-      <CornerMasks fill="var(--bg-color)" corners={["lt", "rt"]} />
     </div>
   );
 }

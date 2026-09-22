@@ -89,7 +89,7 @@ const solutions: SolutionItem[] = [
 ];
 
 const infographicItems: InfographicItem[] = [
-  { label: "Challenge", value: "Eradicate Hepatitis C in Brazil by 2030", span: 12 },
+  { label: "Challenge", value: "Eradicate Hepatitis C\nin Brazil by 2030", span: 12 },
   {
     label: "Business goals",
     span: 12,
@@ -181,9 +181,9 @@ export default function GileadCase() {
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
       <div className="relative flex w-full flex-col items-center">
         <CaseWhiteBand startRef={imageBoxRef} endRef={bandEndRef} startOffsetRatio={0.5} />
-        <CaseTitle>
-          Hepatitis C has a cure in Brazil&apos;s public system. The real barrier is emotional, not
-          clinical.
+        <CaseTitle lgColSpan={11}>
+          Talking to users to help eradicate Hepatitis C by 2030. Left Legal and Content a 0-1
+          plan to build from.
         </CaseTitle>
         <CaseMeta stats={metaStats} />
         <CaseSlider

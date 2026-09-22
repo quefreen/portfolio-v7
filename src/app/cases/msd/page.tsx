@@ -28,14 +28,14 @@ const whatIDidItems: WhatIDidItem[] = [
     paragraphs: [
       "I recorded usage sessions across the system's main processes and walked the journeys looking for the touchpoints where people stalled, made mistakes or gave up. The exam request came out worst by a distance, and it was the one I mapped decision by decision.",
       "I did not take stakeholders a proposal. I took them what I had found: where it hurt, where it did not, and what it cost to get something wrong near the end.",
-      "I framed it as cognitive load, through Hick and Miller, because that was the argument that survives a room where nobody works in design. Decision time grows with every option, and working memory holds seven items or so, not 71. They reached the conclusion themselves, which is the only way a reframe holds when the person who paid for the brief is in the room.",
+      "I framed it as cognitive load, through Hick and Miller, because that was the argument that survives a room where nobody works in design. Decision time grows with every option, and working memory holds seven items or so, not 70+. They reached the conclusion themselves, which is the only way a reframe holds when the person who paid for the brief is in the room.",
     ],
   },
   {
     title: "Cut the form where the content already divided.",
     paragraphs: [
-      "I did not choose the number three. The 71 fields already formed three clinical sections, and medical content cannot be cut mid-section without losing meaning. A dosage field separated from the exam that justifies it becomes a data entry error, not a simplification.",
-      "Reading the seam that was already there beat any split I could have invented. The 71 field screen became blocks of around 24.",
+      "I did not choose the number three. The 70+ fields already formed three clinical sections, and medical content cannot be cut mid-section without losing meaning. A dosage field separated from the exam that justifies it becomes a data entry error, not a simplification.",
+      "Reading the seam that was already there beat any split I could have invented. The 70+ field screen became blocks of around 22.",
     ],
   },
   {
@@ -71,7 +71,7 @@ const outcomeStats: OutcomeStat[] = [
   {
     Icon: TrendingDown,
     headline: "−60% median",
-    body: "fields per screen at any one time, down from a 70-field request split into three steps of ~22.",
+    body: "fields per screen at any one time, down from a 70+-field request split into three steps of ~22.",
   },
   {
     Icon: Files,
@@ -111,7 +111,7 @@ export default function MsdCase() {
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
       <div className="relative flex w-full flex-col items-center">
         <CaseWhiteBand startRef={imageBoxRef} endRef={bandEndRef} startOffsetRatio={0.5} />
-        <CaseTitle>
+        <CaseTitle lgColSpan={11}>
           Finding where journeys actually hurt, and fixing them there. Without changing a line of
           backend code.
         </CaseTitle>

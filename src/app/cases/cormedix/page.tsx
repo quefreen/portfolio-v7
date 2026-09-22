@@ -82,7 +82,7 @@ export default function CormedixCase() {
     <div className="flex flex-1 flex-col items-center bg-background font-sans">
       <div className="relative flex w-full flex-col items-center">
         <CaseWhiteBand startRef={imageBoxRef} endRef={bandEndRef} startOffsetRatio={0.5} />
-        <CaseTitle>
+        <CaseTitle lgColSpan={11}>
           Redesigning information architecture for a highly regulated market. And cutting task time
           by 63%.
         </CaseTitle>
@@ -101,7 +101,7 @@ export default function CormedixCase() {
             [
               "During CorMedix's first FDA filing, a legacy site structure buried critical data, forcing investors to dig for financials and pushing researchers to external search.",
               "I replaced a map organized by internal departments with one driven by user tasks, creating direct bridges between the product and its clinical evidence.",
-              "Grounded in market precedent to align risk-averse stakeholders, the new architecture cut task time by 61% in testing and shipped on time.",
+              "Grounded in market precedent to align risk-averse stakeholders, the new architecture cut task time by 63% in testing and shipped on time.",
             ],
           ]}
         />

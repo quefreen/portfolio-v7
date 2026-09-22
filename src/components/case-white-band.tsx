@@ -49,6 +49,8 @@ export function CaseWhiteBand({
     measure();
     const resizeObserver = new ResizeObserver(measure);
     resizeObserver.observe(document.body);
+    if (startRef.current) resizeObserver.observe(startRef.current);
+    if (endRef.current) resizeObserver.observe(endRef.current);
     window.addEventListener("resize", measure);
     return () => {
       resizeObserver.disconnect();

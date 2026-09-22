@@ -42,8 +42,8 @@ export interface HeroReelProps {
 }
 
 /**
- * Flashing-photo hero: one photo at a time, hard cut, no fade, no scale —
- * plain `<img src>` swap on a timer. Fills its parent.
+ * Flashing-photo hero: one photo at a time, hard cut, no fade —
+ * plain `<img src>` swap on a timer, scaled up 20%. Fills its parent.
  */
 export function HeroReel({
   images = HERO_IMAGES,
@@ -73,7 +73,7 @@ export function HeroReel({
   return (
     <div className={`flex h-full w-full items-center justify-center overflow-hidden bg-white ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" className="h-full w-full object-contain" />
+      <img src={src} alt="" className="h-full w-full object-contain" style={{ transform: "scale(1.2)" }} />
     </div>
   );
 }

@@ -82,7 +82,7 @@ const CARDS: CardLayout[] = [
   // size and image zoom are independent knobs. y pulled down from 0 (which
   // touched the stage's top edge), then raised again — but not all the way
   // back to 0, so it keeps a small margin instead of bleeding past the edge.
-  { x: 1144, y: 50, rot: -3, w: 936, h: 856, depth: 0.4 },
+  { x: 1204, y: 30, rot: -3, w: 936, h: 856, depth: 0.4 },
   // x pulled in — at w:900 the old x:2340 left only 60px of the 3300-wide
   // stage as right margin (2% of the stage width).
   { x: 2200, y: 120, rot: -2, w: 900, h: 1044, depth: 0.35 },

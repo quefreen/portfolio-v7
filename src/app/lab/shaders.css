@@ -1149,11 +1149,9 @@
    behind a white body panel, with the status pill and avatar stack sitting
    in that panel's own top row (not overlaid on the graphic).
 
-   No circular border-radius anywhere here — same treatment as the "screen"
-   card: square boxes, CornerMasks wedges fake the rounding only at the two
-   top corners, on both the shader (fill = page bg behind the whole card)
-   and the body panel (fill = the panel's own flat bg), each rendered as
-   that element's own last child so they anchor to its own box. */
+   The body panel still fakes its top-corner rounding via its own scoop
+   clip-path (bodyClipPath, computed in ProjectCard.tsx). The shader peek
+   underneath is genuinely rounded instead, via border-radius + overflow. */
 .shaders-app .bento-project {
   border-radius: 0;
 }
@@ -1161,6 +1159,8 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  border-radius: 4px;
+  overflow: hidden;
 }
 .shaders-app .bento-project-body {
   /* Same size/position as before (starts 5rem down, same as the old
