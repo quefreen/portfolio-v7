@@ -2,20 +2,18 @@
 
 import * as React from "react";
 
-// Filenames inside public/_hero/images/. 7-10 used to be full-res jpgs
-// (400-3280KB) referenced from the public root — resized to match 1-6's
-// own 1400x689 and re-encoded as webp (17-87KB) for this same folder.
+// Filenames inside public/_hero/images/.
 const HERO_IMAGES = [
-  "hero-1.webp",
-  "hero-2.webp",
-  "hero-3.webp",
-  "hero-4.webp",
-  "hero-5.webp",
-  "hero-6.webp",
-  "hero-7.webp",
-  "hero-8.webp",
-  "hero-9.webp",
-  "hero-10.webp",
+  "01.webp",
+  "02.webp",
+  "03.webp",
+  "04.webp",
+  "05.webp",
+  "06.webp",
+  "07.webp",
+  "08.webp",
+  "09.webp",
+  "10.webp",
 ];
 
 // Module-level Math.random() would run once on the server and again on the
@@ -43,7 +41,7 @@ export interface HeroReelProps {
 
 /**
  * Flashing-photo hero: one photo at a time, hard cut, no fade —
- * plain `<img src>` swap on a timer, scaled up 20%. Fills its parent.
+ * plain `<img src>` swap on a timer. Fills its parent.
  */
 export function HeroReel({
   images = HERO_IMAGES,
@@ -73,7 +71,7 @@ export function HeroReel({
   return (
     <div className={`flex h-full w-full items-center justify-center overflow-hidden bg-white ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" className="h-full w-full object-contain" style={{ transform: "scale(1.2)" }} />
+      <img src={src} alt="" className="h-full w-full object-contain" />
     </div>
   );
 }

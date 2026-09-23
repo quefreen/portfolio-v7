@@ -95,7 +95,7 @@ export function Nav() {
           padding baked in — no need to reinvent it with a raw max-w-desktop
           div (that utility is the old 1344px token, not what Container
           actually resolves to since the min()-based fix). */}
-      <Container className="flex items-center justify-between py-10">
+      <Container className="flex items-center justify-between py-5">
         <Link href="/" className="flex items-center gap-sp-1">
           <p className="text-p font-semibold text-foreground">quef</p>
           {/* nowrap — at mobile width, next to the hamburger button, this
@@ -148,7 +148,7 @@ export function Nav() {
             transition={{ duration: 0.25, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[100] flex flex-col bg-foreground lg:hidden"
           >
-            <Container className="flex items-center justify-between py-10">
+            <Container className="flex items-center justify-between py-5">
               <Link href="/" className="flex items-center gap-sp-1">
                 <p className="text-p font-semibold text-background">quef</p>
                 <p className="whitespace-nowrap text-p text-background/70">product designer</p>
