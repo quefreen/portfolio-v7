@@ -129,7 +129,7 @@ export function SelectedWorkCard({
 
   return (
     <div
-      className={`relative isolate flex h-[660px] w-full flex-col overflow-hidden bg-white transition-colors duration-[600ms] ease-signature ${className}`}
+      className={`relative isolate flex h-[560px] w-full md:h-[660px] flex-col overflow-hidden bg-white transition-colors duration-[600ms] ease-signature ${className}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -181,7 +181,7 @@ export function SelectedWorkCard({
               // front at (offsetX,offsetY) — so it has no built-in slack on
               // any side and the section's own px/py-sp-2 is the only
               // padding, equal left/right/top/bottom
-              <div className="relative h-[500px] w-[332px]">
+              <div className="relative h-[500px] w-[332px] max-md:scale-[0.8]">
                 {/* back card — extends full stack height so its bottom-left corner
                     (uncovered by the front card, which only starts at x:96) isn't
                     left as a bare accent-colored gap */}

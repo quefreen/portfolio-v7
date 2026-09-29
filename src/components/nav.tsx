@@ -175,26 +175,24 @@ export function Nav() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "text-[32px]",
+                    "text-[28px]",
                     i === activeIndex ? "text-[#FF3E02]" : "text-background hover:text-background",
                   )}
                 >
                   {item.label}
                 </Link>
               ))}
-              <FooterEmailLink className="text-[32px]" restColor="#fafaf8" hoverColor="#fafaf8" />
-              <div className="flex items-center gap-6">
-                <a
-                  href={rightLinks[0].href}
-                  target={rightLinks[0].target}
-                  rel={rightLinks[0].rel}
-                  className="flex items-center gap-1.5 text-[32px] text-background hover:text-background"
-                >
-                  {rightLinks[0].label}
-                  <ArrowUpRightIcon size={24} />
-                </a>
-                <MaltaTime className="text-[32px] text-background/70" />
-              </div>
+              <FooterEmailLink className="text-[28px]" restColor="#fafaf8" hoverColor="#fafaf8" />
+              <a
+                href={rightLinks[0].href}
+                target={rightLinks[0].target}
+                rel={rightLinks[0].rel}
+                className="flex items-center gap-1.5 text-[28px] text-background hover:text-background"
+              >
+                {rightLinks[0].label}
+                <ArrowUpRightIcon size={24} />
+              </a>
+              <MaltaTime className="text-cap font-light text-background/70" />
             </div>
           </motion.div>
         )}

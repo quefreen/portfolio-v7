@@ -40,7 +40,7 @@ export function CaseImage({
       <Grid className="items-start">
         <div
           ref={boxRef}
-          className={`relative h-[600px] overflow-hidden ${background} ${shadow} ${framePadding} ${colClassName}`}
+          className={`relative h-[360px] overflow-hidden md:h-[600px] ${background} ${shadow} ${framePadding} ${colClassName}`}
         >
           {src && (
             // eslint-disable-next-line @next/next/no-img-element

@@ -19,13 +19,13 @@ export function CaseGoal({
             <p className="w-full text-cap uppercase text-foreground">{eyebrow}</p>
             <p className="text-h3 text-foreground">{noWidow(headline)}</p>
           </div>
-          <div className="flex w-full items-center gap-sp-2">
+          <div className="flex w-full flex-col items-stretch gap-sp-2 md:flex-row md:items-center">
             {points.map((point) => (
               <div
                 key={point}
-                className="relative flex h-[280px] flex-1 items-start overflow-hidden bg-white p-sp-3"
+                className="relative flex min-h-[180px] flex-1 md:h-[280px] items-start overflow-hidden bg-white p-sp-3"
               >
-                <p className="whitespace-pre-line text-[24px] leading-[1.4] tracking-[-0.02em] text-foreground">
+                <p className="whitespace-pre-line text-[20px] leading-[1.4] md:text-[24px] tracking-[-0.02em] text-foreground">
                   {point}
                 </p>
                 <CornerMasks fill="#fafaf8" />

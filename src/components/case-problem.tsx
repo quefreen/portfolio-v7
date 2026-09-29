@@ -29,9 +29,9 @@ export function CaseProblem({
               {row.cards.map((card) => (
                 <div
                   key={card}
-                  className="relative flex h-[280px] flex-1 items-start overflow-hidden bg-white p-sp-3"
+                  className="relative flex min-h-[180px] flex-1 md:h-[280px] items-start overflow-hidden bg-white p-sp-3"
                 >
-                  <p className="whitespace-pre-line text-[24px] leading-[1.4] tracking-[-0.02em] text-foreground">
+                  <p className="whitespace-pre-line text-[20px] leading-[1.4] md:text-[24px] tracking-[-0.02em] text-foreground">
                     {card}
                   </p>
                   <CornerMasks fill="#fafaf8" />

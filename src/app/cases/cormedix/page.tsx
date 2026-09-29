@@ -133,7 +133,7 @@ export default function CormedixCase() {
         <Grid className="items-start">
           <div className="col-span-4 flex flex-col items-start gap-2 md:col-span-4 lg:col-span-5 lg:col-start-2">
             <p className="text-cap uppercase text-muted">Before</p>
-            <div className="relative h-[420px] w-full overflow-hidden bg-zinc-200">
+            <div className="relative h-[280px] md:h-[420px] w-full overflow-hidden bg-zinc-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/cormedix-before.jpg"
@@ -144,7 +144,7 @@ export default function CormedixCase() {
           </div>
           <div className="col-span-4 mt-sp-3 flex flex-col items-start gap-2 md:col-span-4 md:mt-0 lg:col-span-5">
             <p className="text-cap uppercase text-muted">After</p>
-            <div className="relative h-[420px] w-full overflow-hidden bg-zinc-200">
+            <div className="relative h-[280px] md:h-[420px] w-full overflow-hidden bg-zinc-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/cor01.jpg"

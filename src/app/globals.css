@@ -5,6 +5,65 @@
   --background: #fafaf8;
   --foreground: rgb(23, 23, 23);
   --muted: #6f6f6f;
+
+  /*
+   * Responsive type + spacing values (mobile-first). The @theme tokens below
+   * point at these, so every text-* / *-sp-* utility scales with the
+   * viewport without per-call-site md:/lg: variants. lg (>=1024px) is the
+   * original desktop scale. All spacing stays a multiple of 4px.
+   */
+  --fs-display: 2.25rem; /* 36px */
+  --fs-h1: 2rem; /* 32px */
+  --fs-h2: 1.75rem; /* 28px */
+  --fs-h3: 1.375rem; /* 22px */
+  --fs-p: 1.0625rem; /* 17px */
+  --fs-lead: 1.75rem; /* 28px */
+  --fs-cap: 0.875rem; /* 14px */
+  --fs-marker: 1.375rem; /* 22px */
+
+  --sp-1: 0.5rem; /* 8px */
+  --sp-2: 1rem; /* 16px */
+  --sp-3: 2rem; /* 32px */
+  --sp-4: 3.5rem; /* 56px */
+  --sp-5: 6rem; /* 96px */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-display: 3rem; /* 48px */
+    --fs-h1: 2.5rem; /* 40px */
+    --fs-h2: 2rem; /* 32px */
+    --fs-h3: 1.5rem; /* 24px */
+    --fs-p: 1.125rem; /* 18px */
+    --fs-lead: 2.25rem; /* 36px */
+    --fs-cap: 0.9375rem; /* 15px */
+    --fs-marker: 1.5rem; /* 24px */
+
+    --sp-1: 0.75rem; /* 12px */
+    --sp-2: 1.5rem; /* 24px */
+    --sp-3: 2.5rem; /* 40px */
+    --sp-4: 4.5rem; /* 72px */
+    --sp-5: 9rem; /* 144px */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: 3.5rem; /* 56px */
+    --fs-h1: 3rem; /* 48px */
+    --fs-h2: 2.25rem; /* 36px */
+    --fs-h3: 1.75rem; /* 28px */
+    --fs-p: 1.25rem; /* 20px */
+    --fs-lead: 2.5rem; /* 40px */
+    --fs-cap: 1rem; /* 16px */
+    --fs-marker: 1.75rem; /* 28px */
+
+    --sp-1: 0.75rem; /* 12px */
+    --sp-2: 1.5rem; /* 24px */
+    --sp-3: 3rem; /* 48px */
+    --sp-4: 6rem; /* 96px */
+    --sp-5: 12rem; /* 192px */
+  }
 }
 
 @theme inline {
@@ -42,37 +101,37 @@
    *                       regular on purpose, so it reads as a quiet label,
    *                       not a heading, at heading-adjacent size
    */
-  --text-display: 3.5rem; /* 56px */
+  --text-display: var(--fs-display);
   --text-display--line-height: 1.2;
   --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 470;
 
-  --text-h1: 3rem; /* 48px */
+  --text-h1: var(--fs-h1);
   --text-h1--line-height: 1.2;
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 470;
 
-  --text-h2: 2.25rem; /* 36px */
+  --text-h2: var(--fs-h2);
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.02em;
   --text-h2--font-weight: 470;
 
-  --text-h3: 1.75rem; /* 28px */
+  --text-h3: var(--fs-h3);
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.02em;
   --text-h3--font-weight: 430;
 
-  --text-p: 1.25rem; /* 20px */
+  --text-p: var(--fs-p);
   --text-p--line-height: 1.5;
   --text-p--letter-spacing: -0.02em;
   --text-p--font-weight: 400;
 
-  --text-lead: 2.5rem; /* 40px */
+  --text-lead: var(--fs-lead);
   --text-lead--line-height: 1.2;
   --text-lead--letter-spacing: -0.02em;
   --text-lead--font-weight: 430;
 
-  --text-cap: 1rem; /* 16px */
+  --text-cap: var(--fs-cap);
   --text-cap--line-height: 1.4;
   --text-cap--letter-spacing: -0.02em;
   --text-cap--font-weight: 570;
@@ -80,7 +139,7 @@
   /* Lowercase section marker ("selected work", "built and shipped") —
      same size as h3 but its own hand-tuned weight, so the three call
      sites that used it no longer hardcode `style={{ fontWeight: 370 }}` */
-  --text-marker: 1.75rem; /* 28px */
+  --text-marker: var(--fs-marker);
   --text-marker--line-height: 1.3;
   --text-marker--letter-spacing: -0.02em;
   --text-marker--font-weight: 370;
@@ -108,11 +167,11 @@
    * this scale (or another multiple of 4) — never an arbitrary value.
    * Generates p-sp-1..5, m-sp-1..5, gap-sp-1..5, space-y-sp-1..5, etc.
    */
-  --spacing-sp-1: 0.75rem; /* 12px */
-  --spacing-sp-2: 1.5rem; /* 24px */
-  --spacing-sp-3: 3rem; /* 48px */
-  --spacing-sp-4: 6rem; /* 96px */
-  --spacing-sp-5: 12rem; /* 192px */
+  --spacing-sp-1: var(--sp-1);
+  --spacing-sp-2: var(--sp-2);
+  --spacing-sp-3: var(--sp-3);
+  --spacing-sp-4: var(--sp-4);
+  --spacing-sp-5: var(--sp-5);
 
   /* shadcn accordion (radix) open/close animation */
   --animate-accordion-down: accordion-down 0.2s ease-out;

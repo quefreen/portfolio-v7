@@ -19,7 +19,7 @@ const hrefs: Record<number, string> = {
 
 const merckMedia = (
   <>
-    <div className="relative mt-6 h-[calc(100%-24px)] w-1/3 overflow-hidden bg-transparent">
+    <div className="relative mt-6 h-[calc(100%-24px)] w-1/3 overflow-hidden bg-transparent max-md:w-full">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/merck_mobile.png"
@@ -27,7 +27,7 @@ const merckMedia = (
         className="absolute bottom-3 left-3 right-3 top-[60px] h-[calc(100%-72px)] w-[calc(100%-24px)] object-cover object-top"
       />
     </div>
-    <div className="relative h-full w-2/3 overflow-hidden bg-transparent">
+    <div className="relative h-full w-2/3 overflow-hidden bg-transparent max-md:hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/merck02.jpg"
@@ -40,11 +40,11 @@ const merckMedia = (
 
 const gileadMedia = (
   <>
-    <div className="relative h-full w-2/3 overflow-hidden bg-transparent">
+    <div className="relative h-full w-2/3 overflow-hidden bg-transparent max-md:w-full">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/gilead_cas01.jpg" alt="" className="absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)] object-cover object-top" />
+      <img src="/gilead_cas01.jpg" alt="" className="absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)] object-cover object-top max-md:object-left-top" />
     </div>
-    <div className="relative h-full w-1/3 overflow-hidden bg-transparent">
+    <div className="relative h-full w-1/3 overflow-hidden bg-transparent max-md:hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/gilead_cas02.jpg" alt="" className="absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)] object-cover object-top" />
     </div>
@@ -53,7 +53,7 @@ const gileadMedia = (
 
 const cormedixMedia = (
   <>
-    <div className="relative flex h-full w-[40%] flex-col overflow-hidden bg-transparent">
+    <div className="relative flex h-full w-[40%] flex-col overflow-hidden bg-transparent max-md:hidden">
       <div className="relative box-border h-[calc(60%-24px)] w-full m-3 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/cor_cas01.png" alt="" className="h-full w-full object-cover object-top" />
@@ -63,7 +63,7 @@ const cormedixMedia = (
         <img src="/cor_cas02.jpg" alt="" className="h-full w-full object-cover object-left-top" />
       </div>
     </div>
-    <div className="relative flex h-full w-[60%] flex-col overflow-hidden bg-transparent">
+    <div className="relative flex h-full w-[60%] flex-col overflow-hidden bg-transparent max-md:w-full">
       <div className="flex h-[40%] w-full items-start justify-start">
         <div className="relative box-border aspect-square h-[calc(100%-24px)] m-3 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -186,9 +186,9 @@ function HorizontalCard({
   return (
     <Link href={href} className="block" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
     <Container>
-      <Grid>
+      <Grid className="max-md:gap-y-0">
         <div
-          className="relative col-span-4 -ml-4 -mr-4 h-[450px] overflow-hidden pb-sp-4 pl-4 pr-4 pt-sp-4 transition-colors duration-300 md:-ml-8 md:-mr-6 md:pl-8 md:pr-24 lg:-ml-24 lg:pl-24"
+          className="relative col-span-4 -ml-4 -mr-4 h-[360px] md:h-[450px] overflow-hidden pb-sp-4 pl-4 pr-4 pt-sp-4 transition-colors duration-300 md:-ml-8 md:-mr-6 md:pl-8 md:pr-24 lg:-ml-24 lg:pl-24"
           style={{ backgroundColor: bg }}
         >
           <div
@@ -196,12 +196,12 @@ function HorizontalCard({
             style={hovered ? { filter: "brightness(0) invert(1)" } : undefined}
           >
             <p className="w-full text-left text-[15.54px] text-muted">{company}</p>
-            <p className="w-full text-left text-[32px] leading-[1.2]">{title}</p>
+            <p className="w-full text-left text-[26px] md:text-[32px] leading-[1.2]">{title}</p>
           </div>
           <CornerMasks fill="#fafaf8" corners={["lt", "rt"]} />
         </div>
         <div
-          className="relative col-span-4 h-[450px] transition-colors duration-300 md:col-span-4 lg:col-span-8 lg:-mr-24"
+          className="relative col-span-4 -mx-4 h-[360px] md:mx-0 md:h-[450px] transition-colors duration-300 md:col-span-4 lg:col-span-8 lg:-mr-24"
           style={{ backgroundColor: bg }}
         >
           <div className="relative flex h-full w-full overflow-hidden">{media}</div>
