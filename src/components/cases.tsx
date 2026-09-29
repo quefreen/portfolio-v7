@@ -188,7 +188,7 @@ function HorizontalCard({
     <Container>
       <Grid className="max-md:gap-y-0">
         <div
-          className="relative col-span-4 -ml-4 -mr-4 h-[360px] md:h-[450px] overflow-hidden pb-sp-4 pl-4 pr-4 pt-sp-4 transition-colors duration-300 md:-ml-8 md:-mr-6 md:pl-8 md:pr-24 lg:-ml-24 lg:pl-24"
+          className="relative col-span-4 -ml-4 -mr-4 h-[180px] overflow-hidden py-sp-2 pl-4 pr-4 md:h-[450px] md:pb-sp-4 md:pt-sp-4 transition-colors duration-300 md:-ml-8 md:-mr-6 md:pl-8 md:pr-24 lg:-ml-24 lg:pl-24"
           style={{ backgroundColor: bg }}
         >
           <div
