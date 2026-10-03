@@ -5,9 +5,9 @@ const rows: { label: string; value: string }[] = [
   { label: "Code", value: "Next.js, React, Tailwind CSS, Python" },
 ];
 
-export function AboutToolbox() {
+export function AboutToolbox({ className = "mt-sp-5" }: { className?: string }) {
   return (
-    <Container className="mt-sp-5">
+    <Container className={className}>
       <Grid>
         <div className="col-span-4 flex flex-col items-start gap-sp-2 md:col-span-8 lg:col-span-10 lg:col-start-2">
           <p className="w-full text-cap uppercase text-foreground">Toolbox &amp; stack</p>

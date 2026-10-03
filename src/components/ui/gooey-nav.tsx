@@ -72,6 +72,8 @@ type NavItem = {
   /** Passed straight through to the underlying `<Link>` — for hrefs that leave the site. */
   target?: string;
   rel?: string;
+  /** Passed straight through to the underlying `<Link>` — makes the link download the file instead of navigating. */
+  download?: boolean | string;
 };
 
 export type GooeyNavItem = string | NavItem;
@@ -232,6 +234,7 @@ function NavLabel({
   onSelect,
   target,
   rel,
+  download,
 }: NavLabelProps) {
   const props = {
     "data-slot": "gooey-nav-item",
@@ -249,6 +252,7 @@ function NavLabel({
     onClick: onSelect,
     target,
     rel,
+    download,
   } as const;
 
   return href ? (
