@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Container } from "./grid";
@@ -60,6 +60,17 @@ const rightLinks = [
     ),
     labelClassName: "gap-1 pr-4",
   },
+  {
+    label: "CV",
+    href: "/Quefreen_product_designer.pdf",
+    download: true,
+    icon: (
+      <div className="flex size-4 items-center justify-center">
+        <Download size={14} />
+      </div>
+    ),
+    labelClassName: "gap-1 pr-4 text-[14px]",
+  },
 ];
 
 export function Nav() {
@@ -112,7 +123,7 @@ export function Nav() {
             items={mainLinks}
             activeColor="#FF3E02"
             defaultValue={-1}
-            value={activeIndex}
+            value={activeIndex ?? -1}
           />
           {/* Stands apart on purpose — copies the email, doesn't navigate. */}
           <CopyEmailButton />
